@@ -1,0 +1,25 @@
+# MANIFEST.in — controls what is included in the source distribution (sdist)
+#
+# The wheel is governed by pyproject.toml; this file ensures that sdist
+# (the tarball uploaded alongside the wheel) carries the human-readable files
+# that pip needs to reconstruct a complete, installable package.
+
+# Top-level documentation and metadata
+include README.md
+include LICENSE
+include pyproject.toml
+
+# Package source (everything under qmedx/)
+recursive-include qmedx *.py
+
+# Tests — included so contributors can run them from the sdist
+recursive-include tests *.py
+
+# Exclude compiled bytecode, caches, and editor artefacts
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude *.pyo
+global-exclude .DS_Store
+global-exclude *.egg-info
+prune .pytest_cache
+prune .github
